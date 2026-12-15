@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2 } from "lucide-react";
 import { useEffect } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
@@ -20,8 +20,6 @@ import {
 import type { Transaction } from "@/features/transactions/types";
 import { ApiError } from "@/lib/api-fetch";
 import { toIsoDate } from "@/lib/format";
-
-import { TypeToggle } from "./type-toggle";
 
 type TransactionFormDialogProps = {
   open: boolean;
@@ -60,7 +58,6 @@ export function TransactionFormDialog({
   const isEditing = Boolean(transaction);
 
   const {
-    control,
     register,
     handleSubmit,
     reset,
@@ -102,13 +99,14 @@ export function TransactionFormDialog({
       }
     >
       <form className="space-y-4" onSubmit={handleSubmit(onSubmit)} noValidate>
-        <Controller
-          control={control}
-          name="tipo"
-          render={({ field }) => (
-            <TypeToggle value={field.value} onChange={field.onChange} disabled={isSubmitting} />
+        <FormField label="Tipo" error={errors.tipo?.message}>
+          {(p) => (
+            <Select {...p} {...register("tipo")}>
+              <option value="R">Receita</option>
+              <option value="D">Despesa</option>
+            </Select>
           )}
-        />
+        </FormField>
 
         <div className="grid grid-cols-2 gap-3">
           <FormField label="Valor (R$)" error={errors.valor?.message}>

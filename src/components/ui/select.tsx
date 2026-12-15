@@ -1,15 +1,12 @@
 import { ChevronDown } from "lucide-react";
-import { forwardRef, type SelectHTMLAttributes } from "react";
+import type { ComponentProps } from "react";
 
 import { cn } from "@/lib/utils";
 
-export type SelectProps = SelectHTMLAttributes<HTMLSelectElement>;
-
-export const Select = forwardRef<HTMLSelectElement, SelectProps>(
-  ({ className, children, ...props }, ref) => (
+export function Select({ className, children, ...props }: ComponentProps<"select">) {
+  return (
     <div className="relative">
       <select
-        ref={ref}
         className={cn(
           "flex h-10 w-full appearance-none rounded-md border border-input bg-background pl-3 pr-9 text-sm",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
@@ -26,6 +23,5 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
         aria-hidden
       />
     </div>
-  ),
-);
-Select.displayName = "Select";
+  );
+}
