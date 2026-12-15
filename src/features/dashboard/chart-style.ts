@@ -4,6 +4,7 @@ const SERIES_LABELS: Record<string, string> = {
   receita: "Receita",
   despesa: "Despesa",
   economia: "Economia",
+  investimento: "Investimento",
 };
 
 const compactBRL = new Intl.NumberFormat("pt-BR", {

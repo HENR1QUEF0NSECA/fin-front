@@ -22,11 +22,12 @@ type IncomeExpenseChartProps = {
 
 export function IncomeExpenseChart({ data, isLoading }: IncomeExpenseChartProps) {
   const isEmpty =
-    !isLoading && data.every((d) => d.receita === 0 && d.despesa === 0);
+    !isLoading &&
+    data.every((d) => d.receita === 0 && d.despesa === 0 && d.investimento === 0);
 
   return (
     <ChartShell
-      title="Receitas vs Despesas"
+      title="Receitas, Despesas e Investimentos"
       description="Comparativo de cada mês do ano atual"
       isLoading={isLoading}
       isEmpty={isEmpty}
@@ -40,6 +41,7 @@ export function IncomeExpenseChart({ data, isLoading }: IncomeExpenseChartProps)
           <Legend {...legendProps} />
           <Bar dataKey="receita" fill="rgb(var(--success))" radius={[6, 6, 0, 0]} />
           <Bar dataKey="despesa" fill="rgb(var(--danger))" radius={[6, 6, 0, 0]} />
+          <Bar dataKey="investimento" fill="rgb(var(--info))" radius={[6, 6, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
     </ChartShell>
