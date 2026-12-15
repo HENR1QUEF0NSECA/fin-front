@@ -18,21 +18,7 @@ import {
 } from "@/features/budgets/schemas";
 import type { Budget } from "@/features/budgets/types";
 import { ApiError } from "@/lib/api-fetch";
-
-const MONTH_OPTIONS = [
-  { value: 1, label: "Janeiro" },
-  { value: 2, label: "Fevereiro" },
-  { value: 3, label: "Março" },
-  { value: 4, label: "Abril" },
-  { value: 5, label: "Maio" },
-  { value: 6, label: "Junho" },
-  { value: 7, label: "Julho" },
-  { value: 8, label: "Agosto" },
-  { value: 9, label: "Setembro" },
-  { value: 10, label: "Outubro" },
-  { value: 11, label: "Novembro" },
-  { value: 12, label: "Dezembro" },
-];
+import { MONTH_LABELS } from "@/lib/format";
 
 type BudgetFormDialogProps = {
   open: boolean;
@@ -130,9 +116,9 @@ export function BudgetFormDialog({ open, budget, onClose }: BudgetFormDialogProp
           <FormField label="Mês" error={errors.mes?.message}>
             {(p) => (
               <Select {...p} {...register("mes", { valueAsNumber: true })}>
-                {MONTH_OPTIONS.map((m) => (
-                  <option key={m.value} value={m.value}>
-                    {m.label}
+                {MONTH_LABELS.map((label, i) => (
+                  <option key={label} value={i + 1}>
+                    {label}
                   </option>
                 ))}
               </Select>

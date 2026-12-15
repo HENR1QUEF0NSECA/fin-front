@@ -2,9 +2,8 @@
 
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 
-import { formatCurrency } from "@/lib/format";
-
 import type { CategorySlice } from "../chart-data";
+import { tooltipProps } from "../chart-style";
 import { ChartShell } from "./chart-shell";
 
 const PALETTE = [
@@ -51,18 +50,7 @@ export function CategoryChart({ data, isLoading }: CategoryChartProps) {
                   <Cell key={entry.categoria} fill={PALETTE[i % PALETTE.length]} />
                 ))}
               </Pie>
-              <Tooltip
-                contentStyle={{
-                  backgroundColor: "rgb(var(--card))",
-                  borderColor: "rgb(var(--border))",
-                  borderRadius: 8,
-                  color: "rgb(var(--card-foreground))",
-                }}
-                formatter={(value, name) => [
-                  formatCurrency(typeof value === "number" ? value : Number(value) || 0),
-                  String(name ?? ""),
-                ]}
-              />
+              <Tooltip {...tooltipProps} />
             </PieChart>
           </ResponsiveContainer>
         </div>

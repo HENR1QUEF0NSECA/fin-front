@@ -19,7 +19,7 @@ export default function RegisterPage() {
   return (
     <Card className="shadow-lg">
       <CardHeader className="items-center text-center">
-        <Brand size="lg" showSubtitle />
+        <Brand size="lg" />
         <CardTitle className="pt-2">Crie sua conta</CardTitle>
         <CardDescription>
           Organize receitas, despesas e metas em um só lugar.

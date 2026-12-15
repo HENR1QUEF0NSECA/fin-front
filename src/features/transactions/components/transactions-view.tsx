@@ -5,13 +5,13 @@ import { useMemo, useState } from "react";
 
 import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
-import { useTransactions } from "@/features/transactions/hooks";
+import { ConfirmDeleteDialog } from "@/components/ui/confirm-delete-dialog";
+import { useDeleteTransaction, useTransactions } from "@/features/transactions/hooks";
 import type {
   Transaction,
   TransactionFilters,
 } from "@/features/transactions/types";
 
-import { DeleteTransactionDialog } from "./delete-transaction-dialog";
 import { TransactionFiltersBar } from "./transaction-filters";
 import { TransactionFormDialog } from "./transaction-form-dialog";
 import { TransactionList } from "./transaction-list";
@@ -36,6 +36,7 @@ export function TransactionsView() {
   const [alert, setAlert] = useState<string | null>(null);
 
   const query = useTransactions();
+  const remove = useDeleteTransaction();
 
   const items = useMemo(() => {
     const term = filters.descricao.trim().toLowerCase();
@@ -103,8 +104,13 @@ export function TransactionsView() {
           }
         }}
       />
-      <DeleteTransactionDialog
-        transaction={toDelete}
+      <ConfirmDeleteDialog
+        open={toDelete !== null}
+        title="Confirmar Exclusão"
+        message="Tem certeza que deseja excluir esta transação?"
+        onConfirm={async () => {
+          if (toDelete) await remove.mutateAsync(toDelete.id);
+        }}
         onClose={() => setToDelete(null)}
       />
     </>

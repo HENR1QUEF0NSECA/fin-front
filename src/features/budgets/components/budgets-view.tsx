@@ -1,21 +1,22 @@
 "use client";
 
 import { Plus, Target } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
 import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
+import { ConfirmDeleteDialog } from "@/components/ui/confirm-delete-dialog";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useBudgets } from "@/features/budgets/hooks";
+import { useBudgets, useDeleteBudget } from "@/features/budgets/hooks";
 
 import type { Budget } from "../types";
 import { BudgetCard } from "./budget-card";
 import { BudgetFormDialog } from "./budget-form-dialog";
-import { DeleteBudgetDialog } from "./delete-budget-dialog";
 
 export function BudgetsView() {
   const budgets = useBudgets();
+  const remove = useDeleteBudget();
 
   const [form, setForm] = useState<{ open: boolean; budget: Budget | null }>({
     open: false,
@@ -24,13 +25,7 @@ export function BudgetsView() {
   const openNew = () => setForm({ open: true, budget: null });
   const [toDelete, setToDelete] = useState<Budget | null>(null);
 
-  const items = useMemo(() => {
-    const list = budgets.data ?? [];
-    return [...list].sort((a, b) => {
-      if (a.ano !== b.ano) return b.ano - a.ano;
-      return b.mes - a.mes;
-    });
-  }, [budgets.data]);
+  const items = budgets.data ?? [];
 
   return (
     <>
@@ -92,8 +87,13 @@ export function BudgetsView() {
         budget={form.budget}
         onClose={() => setForm((current) => ({ ...current, open: false }))}
       />
-      <DeleteBudgetDialog
-        budget={toDelete}
+      <ConfirmDeleteDialog
+        open={toDelete !== null}
+        title="Excluir Orçamento"
+        message={`Tem certeza que deseja excluir o orçamento de "${toDelete?.nomeCategoria ?? ""}"?`}
+        onConfirm={async () => {
+          if (toDelete) await remove.mutateAsync(toDelete.id);
+        }}
         onClose={() => setToDelete(null)}
       />
     </>

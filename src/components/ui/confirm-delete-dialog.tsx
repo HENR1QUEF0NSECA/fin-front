@@ -5,40 +5,43 @@ import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
-import { useDeleteBudget } from "@/features/budgets/hooks";
 import { ApiError } from "@/lib/api-fetch";
 
-import type { Budget } from "../types";
-
-type DeleteBudgetDialogProps = {
-  budget: Budget | null;
+type ConfirmDeleteDialogProps = {
+  open: boolean;
+  title: string;
+  message: string;
+  onConfirm: () => Promise<unknown>;
   onClose: () => void;
 };
 
-export function DeleteBudgetDialog({
-  budget,
+export function ConfirmDeleteDialog({
+  open,
+  title,
+  message,
+  onConfirm,
   onClose,
-}: DeleteBudgetDialogProps) {
-  const remove = useDeleteBudget();
+}: ConfirmDeleteDialogProps) {
+  const [isPending, setIsPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   async function handleConfirm() {
-    if (!budget) return;
     setError(null);
+    setIsPending(true);
     try {
-      await remove.mutateAsync(budget.id);
+      await onConfirm();
       onClose();
     } catch (e) {
       setError(e instanceof ApiError ? e.message : "Não foi possível excluir.");
+    } finally {
+      setIsPending(false);
     }
   }
 
   return (
-    <Dialog open={budget !== null} onClose={onClose} title="Excluir Orçamento" size="sm">
+    <Dialog open={open} onClose={onClose} title={title} size="sm">
       <p className="text-sm text-muted-foreground">
-        Tem certeza que deseja excluir o orçamento
-        {budget ? ` de "${budget.nomeCategoria}"` : ""}?{" "}
-        <span className="text-foreground">Esta operação não pode ser desfeita.</span>
+        {message} <span className="text-foreground">Esta operação não pode ser desfeita.</span>
       </p>
       {error ? (
         <p className="mt-3 text-sm text-danger" role="alert">
@@ -46,11 +49,11 @@ export function DeleteBudgetDialog({
         </p>
       ) : null}
       <div className="mt-5 flex flex-wrap items-center justify-end gap-2">
-        <Button variant="outline" onClick={onClose} disabled={remove.isPending}>
+        <Button variant="outline" onClick={onClose} disabled={isPending}>
           Cancelar
         </Button>
-        <Button variant="destructive" onClick={handleConfirm} disabled={remove.isPending}>
-          {remove.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+        <Button variant="destructive" onClick={handleConfirm} disabled={isPending}>
+          {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
           Excluir
         </Button>
       </div>

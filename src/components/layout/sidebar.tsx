@@ -13,7 +13,7 @@ export function Sidebar({ userName }: SidebarProps) {
       aria-label="Barra lateral"
     >
       <div className="px-5 py-4 lg:border-b lg:border-border">
-        <Brand size="md" showSubtitle />
+        <Brand />
       </div>
 
       <div className="hidden border-b border-border px-5 py-4 lg:block">

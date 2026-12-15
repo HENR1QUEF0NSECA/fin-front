@@ -16,20 +16,22 @@ const longDateFormatter = new Intl.DateTimeFormat("pt-BR", {
   year: "numeric",
 });
 
-export const MONTH_SHORT_LABELS = [
-  "Jan",
-  "Fev",
-  "Mar",
-  "Abr",
-  "Mai",
-  "Jun",
-  "Jul",
-  "Ago",
-  "Set",
-  "Out",
-  "Nov",
-  "Dez",
-] as const;
+export const MONTH_LABELS = [
+  "Janeiro",
+  "Fevereiro",
+  "Março",
+  "Abril",
+  "Maio",
+  "Junho",
+  "Julho",
+  "Agosto",
+  "Setembro",
+  "Outubro",
+  "Novembro",
+  "Dezembro",
+];
+
+export const MONTH_SHORT_LABELS = MONTH_LABELS.map((mes) => mes.slice(0, 3));
 
 export function formatCurrency(value: number): string {
   return currencyFormatter.format(value);

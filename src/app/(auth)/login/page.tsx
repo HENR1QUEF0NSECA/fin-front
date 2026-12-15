@@ -21,7 +21,7 @@ export default function LoginPage() {
   return (
     <Card className="shadow-lg">
       <CardHeader className="items-center text-center">
-        <Brand size="lg" showSubtitle />
+        <Brand size="lg" />
         <CardTitle className="pt-2">Bem-vindo de volta</CardTitle>
         <CardDescription>
           Entre para continuar acompanhando suas finanças.
